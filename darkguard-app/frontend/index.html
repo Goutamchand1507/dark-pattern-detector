@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>DarkGuard — Dark Pattern Detector</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/">
+                <div class="brand-icon">D</div>
+                <div>
+                    <strong>DarkGuard</strong>
+                    <span>CONSUMER SAFETY</span>
+                </div>
+            </a>
+
+            <div class="nav-label">WORKSPACE</div>
+            <a class="nav-item active" href="#dashboard">
+                <span>▦</span> Dashboard
+            </a>
+            <a class="nav-item" href="#scanner">
+                <span>⌕</span> New scan
+            </a>
+            <a class="nav-item" href="#history">
+                <span>◷</span> Scan history
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="engine-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>Scanner engine</strong>
+                        <small>Java engine connected</small>
+                    </div>
+                </div>
+                <div class="sidebar-version">DARKGUARD VERSION 1.0.0</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">CONSUMER CHECKOUT SAFETY</div>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <span class="live-indicator"><i></i> SYSTEM ONLINE</span>
+                    <div class="avatar">DG</div>
+                </div>
+            </header>
+
+            <section class="welcome-row" id="dashboard">
+                <div>
+                    <h2>Understand what websites don't tell you.</h2>
+                    <p>Detect deceptive interface patterns before they influence your decisions.</p>
+                </div>
+                <a class="primary-button" href="#scanner">＋ Start a scan</a>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-heading">TOTAL SCANS <span>↗</span></div>
+                    <div class="stat-value" id="totalScans">0</div>
+                    <div class="stat-foot">Scans recorded in your history</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-heading">COMPLETED <span class="green">●</span></div>
+                    <div class="stat-value" id="completedScans">0</div>
+                    <div class="stat-foot">Successfully analyzed pages</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-heading">PATTERNS DETECTED <span class="red">●</span></div>
+                    <div class="stat-value" id="patternsDetected">0</div>
+                    <div class="stat-foot">Findings across completed scans</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-heading">AVERAGE TRUST SCORE <span>◉</span></div>
+                    <div class="stat-value" id="averageScore">—</div>
+                    <div class="stat-foot">Based on completed scan reports</div>
+                </article>
+            </section>
+
+            <section class="workspace-grid" id="scanner">
+                <article class="panel scanner-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <div class="eyebrow">ANALYSIS TOOL</div>
+                            <h2>Start a new scan</h2>
+                        </div>
+                        <span class="panel-icon">⌕</span>
+                    </div>
+
+                    <div class="field-label">SCAN TYPE</div>
+                    <div class="scan-tabs">
+                        <button class="scan-tab active" data-mode="url">Website URL</button>
+                        <button class="scan-tab" data-mode="flow">User flow</button>
+                    </div>
+
+                    <div id="urlField" class="field-group">
+                        <label for="target">Website address</label>
+                        <input id="target" type="url" placeholder="https://example.com" autocomplete="url">
+                        <small>Enter the website you want DarkGuard to inspect.</small>
+                    </div>
+
+                    <div id="flowField" class="field-group hidden">
+                        <label for="flowTarget">User flow URLs</label>
+                        <textarea id="flowTarget" rows="4" placeholder="https://example.com/product&#10;https://example.com/cart&#10;https://example.com/checkout"></textarea>
+                        <small>Enter URLs in order, separated by commas or new lines.</small>
+                    </div>
+
+                    <button class="primary-button scan-submit" id="startScan">Analyze website <span>→</span></button>
+                    <div class="scan-message" id="scanMessage" role="status"></div>
+
+                    <div class="quick-demo">
+                        <div>
+                            <strong>Try a demonstration</strong>
+                            <p>Test the detector using built-in sample websites.</p>
+                        </div>
+                        <div class="demo-buttons">
+                            <button class="secondary-button" id="cleanDemo">Clean demo</button>
+                            <button class="secondary-button warning-button" id="darkDemo">Dark demo</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel overview-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <div class="eyebrow">HOW IT WORKS</div>
+                            <h2>Website safety analysis</h2>
+                        </div>
+                        <span class="panel-icon">✧</span>
+                    </div>
+
+                    <div class="feature-list">
+                        <div class="feature">
+                            <div class="feature-icon purple">⌕</div>
+                            <div><strong>Page inspection</strong><p>Examines website content and interface behavior.</p></div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon blue">◈</div>
+                            <div><strong>Pattern detection</strong><p>Checks for deceptive urgency, fees, and interface choices.</p></div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon orange">▤</div>
+                            <div><strong>Evidence reports</strong><p>Records findings, screenshots, and supporting evidence.</p></div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon green">✓</div>
+                            <div><strong>Trust assessment</strong><p>Displays the score calculated by the Java analysis engine.</p></div>
+                        </div>
+                    </div>
+
+                    <div class="notice">
+                        <strong>Important</strong>
+                        <p>Automated detection is an aid, not a guarantee. Review the evidence before drawing conclusions.</p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="panel history-panel" id="history">
+                <div class="panel-heading history-heading">
+                    <div>
+                        <div class="eyebrow">YOUR ACTIVITY</div>
+                        <h2>Recent scans</h2>
+                    </div>
+                    <button class="secondary-button" id="refreshHistory">↻ Refresh</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SCAN</th>
+                                <th>TYPE</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>TRUST SCORE</th>
+                                <th>GRADE</th>
+                                <th>REPORT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr><td colspan="7" class="empty-state">Loading scan history...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="history-footer" id="historyFooter">Showing your latest scans</div>
+            </section>
+
+            <footer>
+                <span>DarkGuard © 2026</span>
+                <span>Built for a safer browsing experience.</span>
+            </footer>
+        </main>
+    </div>
+    <script src="/assets/app.js"></script>
+</body>
+</html>

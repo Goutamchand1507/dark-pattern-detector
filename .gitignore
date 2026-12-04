@@ -1,0 +1,48 @@
+﻿# Java / Maven
+target/
+*.class
+*.jar
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Generated reports and scan data
+reports/
+**/reports/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+*.backup*
+*.before-*
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
+
+# DarkGuard runtime data
+darkguard-app/data/
+.pytest_cache/
+*.tmp
+*.bak
+
+# Local backup files
+*.backup*
+*.before-*

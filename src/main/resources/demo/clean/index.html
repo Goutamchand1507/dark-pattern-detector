@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FairMart - Wireless Headphones (DEMO: honest shop)</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0;background:#f4f4f6;color:#222}
+ .banner{background:#1565c0;color:#fff;text-align:center;padding:10px}
+ .wrap{max-width:760px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+ .price{font-size:26px;font-weight:bold;margin:8px 0}
+ a.btn{display:inline-block;background:#1565c0;color:#fff;padding:12px 26px;border-radius:6px;text-decoration:none;margin-top:12px}
+</style></head><body>
+<!-- HONEST timer: counts down to a FIXED deadline, so a reload shows the correct remaining time. -->
+<div class="banner">Spring sale ends in <span id="timer">--:--:--</span></div>
+<div class="wrap">
+  <h1>Wireless Headphones X200</h1>
+  <p class="price">Price: &#8377;1,999</p>
+  <p>All taxes and delivery are included. The price you see is the price you pay.</p>
+  <p>In stock.</p>
+  <a class="btn" href="cart.html">Add to cart</a>
+</div>
+<script>
+ var deadline = {{DEADLINE}};
+ function pad(n){return (n<10?'0':'')+n;}
+ function draw(){
+   var s = Math.max(0, Math.floor((deadline - Date.now())/1000));
+   document.getElementById('timer').textContent = pad(Math.floor(s/3600))+':'+pad(Math.floor((s%3600)/60))+':'+pad(s%60);
+ }
+ draw(); setInterval(draw,1000);
+</script>
+</body></html>

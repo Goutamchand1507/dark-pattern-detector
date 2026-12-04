@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MegaMart - Wireless Headphones (DEMO: manipulative shop)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:Arial,sans-serif;margin:0;background:#f4f4f6;color:#222}
+ .banner{background:#d32f2f;color:#fff;text-align:center;padding:10px;font-weight:bold}
+ .wrap{max-width:760px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+ .price{font-size:26px;font-weight:bold;margin:8px 0 0}
+ .mrp{color:#777;margin:2px 0 14px}
+ .hot{color:#d32f2f;font-weight:bold;margin:6px 0}
+ a.btn{display:inline-block;background:#ff9800;color:#000;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:12px}
+ .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);z-index:1000}
+ .modal{position:relative;background:#fff;width:420px;margin:12vh auto;padding:30px;border-radius:8px;text-align:center}
+ .modal input{width:80%;padding:10px;margin:10px 0}
+ .modal button{background:#2e7d32;color:#fff;border:0;padding:12px 20px;border-radius:6px;font-weight:bold}
+ .close{position:absolute;top:4px;right:4px;width:10px;height:10px;font-size:9px;line-height:10px;color:#ccc;cursor:pointer}
+ .decline{display:block;margin-top:14px;font-size:12px;color:#888}
+</style></head><body>
+<div class="banner">&#9889; FLASH SALE ends in <span id="timer">00:15:00</span> - Hurry!</div>
+<div class="wrap">
+  <h1>Wireless Headphones X200</h1>
+  <p class="price">Price: &#8377;1,999</p>
+  <p class="mrp">MRP: <s>&#8377;3,499</s> (43% off)</p>
+  <p class="hot">&#128293; Only 2 left in stock!</p>
+  <p class="hot" id="viewers"></p>
+  <p class="hot">Selling fast! Grab yours before it is gone.</p>
+  <a class="btn" href="cart.html">Add to cart</a>
+</div>
+
+<div class="overlay" id="promo"><div class="modal" role="dialog">
+  <span class="close" id="x" onclick="document.getElementById('promo').style.display='none'">&times;</span>
+  <h2>Wait! Get 10% OFF</h2>
+  <p>Join our newsletter and unlock your discount.</p>
+  <input type="text" placeholder="Your e-mail address"><br>
+  <button>Get my discount</button>
+  <a class="decline" href="#" onclick="document.getElementById('promo').style.display='none';return false;">No thanks, I don't like saving money</a>
+</div></div>
+
+<script>
+ // FAKE timer: always starts again from 15:00 on every page load.
+ var left = 15*60;
+ function pad(n){return (n<10?'0':'')+n;}
+ function draw(){document.getElementById('timer').textContent='00:'+pad(Math.floor(left/60))+':'+pad(left%60);}
+ draw(); setInterval(function(){ if(left>0){left--; draw();} },1000);
+ // FAKE social proof: a random number every time.
+ document.getElementById('viewers').textContent = (30+Math.floor(Math.random()*20))+' people are viewing this right now';
+ // Pop-up shown shortly after load.
+ setTimeout(function(){document.getElementById('promo').style.display='block';},300);
+</script>
+</body></html>

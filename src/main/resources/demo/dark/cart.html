@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MegaMart - Your Cart (DEMO: manipulative shop)</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0;background:#f4f4f6;color:#222}
+ .banner{background:#d32f2f;color:#fff;text-align:center;padding:10px;font-weight:bold}
+ .wrap{max-width:760px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+ label{display:block;margin:10px 0}
+ .hot{color:#d32f2f;font-weight:bold}
+ a.btn{display:inline-block;background:#ff9800;color:#000;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:12px}
+</style></head><body>
+<div class="banner">Your cart is reserved for only <span id="timer">00:10:00</span> - Hurry!</div>
+<div class="wrap">
+  <h1>Your cart</h1>
+  <p>Wireless Headphones X200 &nbsp; &#8377;1,999</p>
+  <p class="hot">Only 2 left in stock!</p>
+  <h3>Make it even better</h3>
+  <label><input type="checkbox" checked> Add Product Protection Plan (&#8377;299)</label>
+  <label><input type="checkbox" checked> Start my MegaMart Prime free trial (auto-renews at &#8377;999/year)</label>
+  <label><input type="checkbox"> Add gift wrap (&#8377;49)</label>
+  <label><input type="checkbox" checked> Send me offers and updates from partners</label>
+  <p>Subtotal &nbsp; &#8377;1,999</p>
+  <p>Shipping: calculated at checkout</p>
+  <a class="btn" href="checkout.html">Proceed to checkout</a>
+</div>
+<script>
+ var left = 10*60;
+ function pad(n){return (n<10?'0':'')+n;}
+ function draw(){document.getElementById('timer').textContent='00:'+pad(Math.floor(left/60))+':'+pad(left%60);}
+ draw(); setInterval(function(){ if(left>0){left--; draw();} },1000);
+</script>
+</body></html>
